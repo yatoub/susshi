@@ -231,7 +231,7 @@ jobs:
         uses: Swatinem/rust-cache@v2
 
       - name: Install cargo-llvm-cov
-        uses: taiki-e/install-action@v2.90.2
+        uses: taiki-e/install-action@v2.90.11
         with:
           tool: cargo-llvm-cov
 
