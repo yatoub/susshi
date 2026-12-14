@@ -36,7 +36,7 @@ fuzzy-matcher = "0.3"
 shellexpand = "3.1.2"
 thiserror = "2.0.18"
 ureq = "3"
-serde-saphyr = { version = "2", default-features = false, features = ["deserialize"] }
+serde-saphyr = { version = "3", default-features = false, features = ["deserialize"] }
 
 [target.'cfg(unix)'.dependencies]
 nix = { version = "0.32", features = ["term", "process"] }
