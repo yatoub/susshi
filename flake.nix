@@ -28,6 +28,14 @@
           doCheck = false;
 
           nativeBuildInputs = [ pkgs.pkg-config ];
+
+          # nixpkgs' cargo hook asks aws-lc-sys (pulled in by ureq through
+          # rustls) for a system AWS-LC. Build the copy bundled in the crate
+          # instead, as every other target does.
+          preBuild = ''
+            export AWS_LC_SYS_USE_SYSTEM=0
+          '';
+
           buildInputs = [ pkgs.openssl ]
             ++ pkgs.lib.optionals pkgs.stdenv.isDarwin [
               pkgs.darwin.apple_sdk.frameworks.Security
